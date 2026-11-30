@@ -5,9 +5,9 @@
 // ScriptHookRDR2 SDK (inc\ + lib\ScriptHookRDR2.lib) einbinden,
 // Ausgabe-Endung auf .asi ändern. Siehe README.txt.
 
-#include "inc/main.h"
-#include "inc/natives.h"
-#include "inc/types.h"
+#include "main.h"
+#include "natives.h"
+#include "types.h"
 
 #include <windows.h>
 #include <cmath>
