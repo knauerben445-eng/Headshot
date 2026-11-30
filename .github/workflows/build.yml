@@ -1,0 +1,28 @@
+name: Build ASI
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup MSVC (x64)
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Compile
+        shell: cmd
+        run: cl /LD /O2 /EHsc /std:c++17 DuelHeadshot.cpp ScriptHookRDR2.lib user32.lib /Fe:DuelHeadshot.asi
+
+      - name: Upload result
+        uses: actions/upload-artifact@v4
+        with:
+          name: DuelHeadshot
+          path: |
+            DuelHeadshot.asi
+            DuelHeadshot.ini
