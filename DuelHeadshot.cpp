@@ -226,7 +226,22 @@ static void ScriptMain()
                         ULONGLONG now = GetTickCount64();
                         if (now - lastShot >= (ULONGLONG)g_cfg.shotIntervalMs)
                         {
-                            PED::SET_PED_SHOOTS_AT_COORD(player, tx, ty, tz, true);
+                            Hash curWeapon = 0;
+                                WEAPON::GET_CURRENT_PED_WEAPON(player, &curWeapon, 0, 0, 0);
+                                
+                                Vector3 pp = ENTITY::GET_ENTITY_COORDS(player, true, true);
+                                float ox = pp.x, oy = pp.y, oz = pp.z + 0.4f;
+                                float vx = tx - ox, vy = ty - oy, vz = tz - oz;
+                                float vl = sqrtf(vx * vx + vy * vy + vz * vz);
+                                if (vl > 0.01f)
+                                {
+                                    ox += vx / vl * 0.6f;
+                                    oy += vy / vl * 0.6f;
+                                    oz += vz / vl * 0.6f;
+                                }
+                                
+                                MISC::SHOOT_SINGLE_BULLET_BETWEEN_COORDS(ox, oy, oz, tx, ty, tz,
+                                    500, true, curWeapon, player, true, false, 1000.0f, false);
                             lastShot = now;
                         }
                     }
