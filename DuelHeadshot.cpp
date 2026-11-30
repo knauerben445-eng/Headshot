@@ -9,6 +9,10 @@
 #include "natives.h"
 #include "types.h"
 
+namespace MISC = GAMEPLAY;
+namespace PAD  = CONTROLS;
+namespace TASK = AI;
+
 #include <windows.h>
 #include <cmath>
 #include <cstdlib>
