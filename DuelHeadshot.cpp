@@ -196,7 +196,7 @@ static void ScriptMain()
         {
             weaponHashes.clear();
             for (const auto& name : g_cfg.weapons)
-                weaponHashes.push_back(MISC::GET_HASH_KEY(name.c_str()));
+                weaponHashes.push_back(MISC::GET_HASH_KEY(const_cast<char*>(name.c_str())));
             hashesBuilt = true;
         }
 
@@ -226,7 +226,7 @@ static void ScriptMain()
                         ULONGLONG now = GetTickCount64();
                         if (now - lastShot >= (ULONGLONG)g_cfg.shotIntervalMs)
                         {
-                            TASK::SET_PED_SHOOTS_AT_COORD(player, tx, ty, tz, true);
+                            PED::SET_PED_SHOOTS_AT_COORD(player, tx, ty, tz, true);
                             lastShot = now;
                         }
                     }
